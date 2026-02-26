@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机点名系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid #ff9a9e;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .controls {
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            margin: 0 8px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 110px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .start-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .start-btn:hover {
+            background: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+        }
+        
+        .stop-btn {
+            background: #f44336;
+            color: white;
+        }
+        
+        .stop-btn:hover {
+            background: #da190b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(244, 67, 54, 0.4);
+        }
+        
+        .reset-btn {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background: #e68a00;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(255, 152, 0, 0.4);
+        }
+        
+        .result-section {
+            margin: 30px 0;
+        }
+        
+        .result-section h2 {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .result {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 20px 0;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 0.5s ease-in-out;
+            background: linear-gradient(45deg, #fff3f3, #ffe6e6);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .status {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #666;
+            font-weight: bold;
+        }
+        
+        /* 装饰元素 */
+        .decorations {
+            position: relative;
+            margin: -20px -20px 20px -20px;
+            height: 60px;
+            overflow: hidden;
+            border-radius: 17px 17px 0 0;
+        }
+        
+        .decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .decoration1 {
+            background: #ff9a9e;
+            top: 10px;
+            left: 20px;
+            animation-delay: 0s;
+        }
+        
+        .decoration2 {
+            background: #fecfef;
+            top: 5px;
+            left: 80px;
+            animation-delay: 1s;
+        }
+        
+        .decoration3 {
+            background: #a8edea;
+            top: 15px;
+            left: 140px;
+            animation-delay: 2s;
+        }
+        
+        .decoration4 {
+            background: #fed6e3;
+            top: 8px;
+            right: 100px;
+            animation-delay: 1.5s;
+        }
+        
+        .decoration5 {
+            background: #ffd93d;
+            top: 12px;
+            right: 40px;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .result {
+                font-size: 2.5em;
+                min-height: 100px;
+            }
+            
+            button {
+                display: block;
+                margin: 10px auto;
+                width: 70%;
+            }
+            
+            .decorations {
+                height: 40px;
+            }
+            
+            .decoration {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decorations">
+            <div class="decoration decoration1"></div>
+            <div class="decoration decoration2"></div>
+            <div class="decoration decoration3"></div>
+            <div class="decoration decoration4"></div>
+            <div class="decoration decoration5"></div>
+        </div>
+        
+        <h1>随机点名</h1>
+        
+        <div class="controls">
+            <button class="start-btn" onclick="startRoll()">开始</button>
+            <button class="stop-btn" onclick="stopRoll()">停止</button>
+            <button class="reset-btn" onclick="reset()">重置</button>
+        </div>
+        
+        <div class="result-section">
+            <h2>被选中的同学：</h2>
+            <div class="result" id="result">准备就绪</div>
+        </div>
+        
+        <div class="status" id="status">点击开始按钮</div>
+    </div>
+    
+    <script>
+        // 从文件读取的学生名字
+        const nameList = [
+            '戴新昱', '高得怀', '郭梓仪', '何曦文', '李邵宇',
+            '李文皓', '刘易阳', '刘缘晨', '倪天泽', '宋杨思远',
+            '苏奕宸', '王家睿', '邬宇安', '肖雨笙', '徐昇',
+            '薛顾家', '征佳乐', '卜雨瑶', '曾诗怡', '陈彧',
+            '何依璟', '李宁依', '刘良童', '刘思渺', '陆施宇',
+            '麻洛馨', '倪郁可', '潘欣', '苏子怡', '王玥宜',
+            '吴嘉霖', '杨心怡', '杨懿萱', '余书曼', '张一宁',
+            '张子诺', '朱嘉盈', '朱婷'
+        ];
+        
+        let rolling = false;
+        let rollInterval;
+        
+        function startRoll() {
+            if (rolling) return;
+            
+            rolling = true;
+            document.getElementById('status').textContent = '正在随机选择...';
+            
+            rollInterval = setInterval(() => {
+                const randomIndex = Math.floor(Math.random() * nameList.length);
+                const randomName = nameList[randomIndex];
+                document.getElementById('result').textContent = randomName;
+            }, 80);
+        }
+        
+        function stopRoll() {
+            if (!rolling) return;
+            
+            clearInterval(rollInterval);
+            rolling = false;
+            document.getElementById('status').textContent = '选择完成！';
+        }
+        
+        function reset() {
+            clearInterval(rollInterval);
+            rolling = false;
+            document.getElementById('result').textContent = '准备就绪';
+            document.getElementById('status').textContent = '点击开始按钮';
+        }
+    </script>
+</body>
+</html>
